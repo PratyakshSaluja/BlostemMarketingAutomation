@@ -1,0 +1,7 @@
+fal-client
+moviepy
+movis
+numpy
+openai
+pillow
+requests

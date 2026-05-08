@@ -1,0 +1,176 @@
+{
+  "hook_end": 4.32,
+  "beats": [
+    {
+      "id": 1,
+      "text": "Ceramic pans sound like the healthy option and they can be a great everyday choice but only if you understand what you're actually buying",
+      "start": 0.0,
+      "end": 7.94,
+      "emotion": "curiosity",
+      "emphasis_words": [
+        "Ceramic pans",
+        "healthy option",
+        "understand"
+      ],
+      "on_screen_text": "Ceramic Pans: Healthy Option?",
+      "broll_prompt": "Close-up of ceramic pans stacked in a kitchen with text overlay 'Healthy Option?'",
+      "broll_motion": "gentle pan left"
+    },
+    {
+      "id": 2,
+      "text": "Modern ceramic non stick is usually a metal pan with a silica based coating",
+      "start": 8.82,
+      "end": 13.28,
+      "emotion": "authority",
+      "emphasis_words": [
+        "modern ceramic",
+        "metal pan",
+        "silica based coating"
+      ],
+      "on_screen_text": "What's Inside Ceramic Pans?",
+      "broll_prompt": "Cross-section graphic showing metal pan base with silica coating layer highlighted",
+      "broll_motion": "slow zoom in"
+    },
+    {
+      "id": 3,
+      "text": "That coating gives you the easy release people love and it avoids the classic PTFE style non stick chemistry many shoppers are trying to reduce",
+      "start": 13.66,
+      "end": 22.78,
+      "emotion": "relief",
+      "emphasis_words": [
+        "easy release",
+        "avoids PTFE",
+        "reduce"
+      ],
+      "on_screen_text": "Safe & Easy Release",
+      "broll_prompt": "Hands cooking eggs in ceramic pan showing smooth food release with no sticking",
+      "broll_motion": "static"
+    },
+    {
+      "id": 4,
+      "text": "But here's the honest part Safety is not just about the word ceramic It's about coating quality manufacturing standards and how the pan is used",
+      "start": 23.2,
+      "end": 31.58,
+      "emotion": "concern",
+      "emphasis_words": [
+        "Safety",
+        "quality",
+        "manufacturing standards",
+        "pan is used"
+      ],
+      "on_screen_text": "Safety Depends On More Than Ceramic",
+      "broll_prompt": "Factory footage showing quality control and close-up of pan coatings being inspected",
+      "broll_motion": "gentle pan left"
+    },
+    {
+      "id": 5,
+      "text": "Even a good pan can lose performance if it's overheated scratched or cleaned aggressively So the daily use rules matter more than people think",
+      "start": 31.62,
+      "end": 39.78,
+      "emotion": "urgency",
+      "emphasis_words": [
+        "lose performance",
+        "overheated",
+        "scratched",
+        "daily use rules"
+      ],
+      "on_screen_text": "Handle With Care!",
+      "broll_prompt": "Hands cooking on high heat and then damaging the pan surface, scratched pan close-up",
+      "broll_motion": "dramatic push in"
+    },
+    {
+      "id": 6,
+      "text": "Use low to medium heat don't preheat on high flame avoid metal spoons let the pan cool before washing and retire it if it chips or flakes deeply",
+      "start": 39.88,
+      "end": 52.04,
+      "emotion": "authority",
+      "emphasis_words": [
+        "low to medium heat",
+        "avoid metal spoons",
+        "cool before washing",
+        "retire if chipped"
+      ],
+      "on_screen_text": "Daily Use Tips",
+      "broll_prompt": "Demonstration of cooking with low heat, using silicone spoons, letting pan cool, and discarding damaged pan",
+      "broll_motion": "slow zoom in"
+    },
+    {
+      "id": 7,
+      "text": "A damaged surface is no longer the same surface",
+      "start": 52.38,
+      "end": 55.62,
+      "emotion": "urgency",
+      "emphasis_words": [
+        "damaged surface",
+        "not the same"
+      ],
+      "on_screen_text": "Damaged = Unsafe",
+      "broll_prompt": "Close-up of chipped and flaking ceramic pan surface",
+      "broll_motion": "dramatic push in"
+    },
+    {
+      "id": 8,
+      "text": "Ceramic can absolutely work for everyday Indian cooking Eggs sabzi dosas stir fries gravies especially if the pan is built well and maintained properly",
+      "start": 56.02,
+      "end": 66.44,
+      "emotion": "excitement",
+      "emphasis_words": [
+        "everyday Indian cooking",
+        "built well",
+        "maintained properly"
+      ],
+      "on_screen_text": "Perfect For Indian Cooking",
+      "broll_prompt": "Close shots of Indian dishes like eggs, sabzi, dosas cooking in a ceramic pan",
+      "broll_motion": "gentle pan left"
+    },
+    {
+      "id": 9,
+      "text": "And that's the difference between marketing safe and actually thoughtful cookware",
+      "start": 66.64,
+      "end": 71.3,
+      "emotion": "authority",
+      "emphasis_words": [
+        "marketing safe",
+        "thoughtful cookware"
+      ],
+      "on_screen_text": "Marketing vs Reality",
+      "broll_prompt": "Split screen showing flashy cookware ads vs real people cooking thoughtfully",
+      "broll_motion": "static"
+    },
+    {
+      "id": 10,
+      "text": "Acai's ceramic range is designed for daily Indian kitchens with a science first approach and a batch health report you can scan and verify",
+      "start": 71.9,
+      "end": 79.56,
+      "emotion": "authority",
+      "emphasis_words": [
+        "Acai's ceramic range",
+        "science first",
+        "health report",
+        "scan and verify"
+      ],
+      "on_screen_text": "Science-Backed Ceramic Pans",
+      "broll_prompt": "Packaging of Acai ceramic pans showing QR code and health certification badges",
+      "broll_motion": "slow zoom in"
+    },
+    {
+      "id": 11,
+      "text": "In everyday cooking proof matters more than buzzwords Proof in every pan",
+      "start": 79.74,
+      "end": 84.12,
+      "emotion": "authority",
+      "emphasis_words": [
+        "proof",
+        "more than buzzwords",
+        "every pan"
+      ],
+      "on_screen_text": "Proof Over Buzzwords",
+      "broll_prompt": "Happy home cooks using Acai ceramic pans with on-screen text 'Proof Matters'",
+      "broll_motion": "gentle pan right"
+    }
+  ],
+  "cta_start": 79.74,
+  "cta_text": "Scan the health report. Choose proven cookware.",
+  "overall_mood": "authoritative",
+  "data_points": []
+}

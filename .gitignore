@@ -9,3 +9,13 @@ dist
 .claude
 .agents
 hyperframes-
+
+# Python / Blostem editor
+__pycache__/
+*.pyc
+Editor/_blostem_*frames/
+Editor/_blostem_tmp_audio.m4a
+Editor/* copy.py
+Editor/todo/*.mp4
+Editor/blostem_output/*/*/*.mp4
+Editor/blostem_output/*/*/_*_work/
