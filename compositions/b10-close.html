@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#0A0820;">
+<div data-composition-id="b10-close" data-start="0" data-duration="2.4" data-width="1920" data-height="1080"
+     style="width:1920px;height:1080px;overflow:hidden;position:relative;background:#0A0820;font-family:'Outfit',sans-serif;color:#FFFFFF;">
+
+  <!-- Hex mesh -->
+  <canvas id="b10hex" width="1920" height="1080" style="position:absolute;inset:0;opacity:0.45;"></canvas>
+
+  <!-- Center cyan glow -->
+  <div id="b10glow" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.9);width:1500px;height:900px;background:radial-gradient(ellipse at center,rgba(0,212,255,0.22) 0%,rgba(37,99,235,0.10) 40%,transparent 65%);pointer-events:none;opacity:0;"></div>
+
+  <!-- TWO-COLUMN: You / We -->
+  <div style="position:absolute;top:230px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:120px;">
+    <div id="b10you" style="text-align:right;opacity:0;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:rgba(0,212,255,0.85);letter-spacing:0.42em;text-transform:uppercase;margin-bottom:14px;">You</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:104px;font-weight:400;font-style:italic;color:#F1ECE0;line-height:1.0;letter-spacing:-0.025em;">Ship the<br>product.</div>
+    </div>
+    <div id="b10div" style="width:2px;height:200px;background:linear-gradient(to bottom,transparent,rgba(0,212,255,0.55) 50%,transparent);opacity:0;"></div>
+    <div id="b10we" style="text-align:left;opacity:0;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:rgba(0,212,255,0.85);letter-spacing:0.42em;text-transform:uppercase;margin-bottom:14px;">We</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:104px;font-weight:800;color:#FFFFFF;line-height:1.0;letter-spacing:-0.025em;text-shadow:0 0 30px rgba(0,212,255,0.45);">Ship the<br><span style="color:#00D4FF;">bank.</span></div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA bar -->
+  <div id="b10cta" style="position:absolute;bottom:160px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:36px;opacity:0;">
+    <div style="font-family:'Outfit',sans-serif;font-size:64px;font-weight:800;color:#FFFFFF;line-height:1.0;letter-spacing:-0.04em;">B<span style="color:#00D4FF;">l</span>ostem<span style="color:#00D4FF;">.</span></div>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,0.20);"></div>
+    <div style="font-family:'Outfit',sans-serif;font-size:32px;font-weight:500;color:rgba(255,255,255,0.85);letter-spacing:-0.01em;">blostem.com</div>
+  </div>
+
+  <!-- CTA pill -->
+  <div id="b10pill" style="position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;opacity:0;">
+    <span id="b10pillinner" style="background:#00D4FF;color:#0A0820;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800;letter-spacing:0.30em;padding:14px 32px;border-radius:100px;text-transform:uppercase;display:inline-block;box-shadow:0 0 40px rgba(0,212,255,0.45);">Book a 15-min walkthrough →</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 2.4 }, 0); // hold timeline active for full clip so onUpdate keeps firing
+
+      var canvas=document.getElementById('b10hex'); var ctx=canvas.getContext('2d');
+      var W=1920,H=1080;
+      function drawHex(time){
+        ctx.clearRect(0,0,W,H);
+        var cell=32, hexW=cell*Math.sqrt(3), hexH=cell*1.5;
+        ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(time*0.018); ctx.translate(-W/2,-H/2);
+        for (var y=-hexH;y<H+hexH;y+=hexH){
+          for (var x=-hexW;x<W+hexW;x+=hexW){
+            var off=(Math.round(y/hexH)%2)*(hexW/2);
+            var cx=x+off, cy=y;
+            var dx=(cx-W/2)/W, dy=(cy-H/2)/H, d=Math.sqrt(dx*dx+dy*dy);
+            var fade=Math.max(0,1-Math.pow(d*1.4,2));
+            ctx.strokeStyle='rgba(0,212,255,'+(0.07*fade)+')'; ctx.lineWidth=0.8;
+            ctx.beginPath();
+            for (var i=0;i<6;i++){
+              var ang=(Math.PI/3)*i+Math.PI/6;
+              var px=cx+cell*Math.cos(ang), py=cy+cell*Math.sin(ang);
+              if(i===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      drawHex(0);
+      tl.eventCallback('onUpdate', function(){ drawHex(tl.time()); });
+
+      tl.fromTo('#b10glow', { opacity:0, scale:0.9 }, { opacity:1, scale:1, duration:0.8, ease:'power2.out', transformOrigin:'center' }, 0);
+      tl.fromTo('#b10you',  { opacity:0, x:-30 }, { opacity:1, x:0, duration:0.55, ease:'power3.out' }, 0.05);
+      tl.fromTo('#b10div',  { opacity:0, scaleY:0 }, { opacity:1, scaleY:1, duration:0.5, ease:'power2.out', transformOrigin:'center' }, 0.3);
+      tl.fromTo('#b10we',   { opacity:0, x:30 },  { opacity:1, x:0, duration:0.55, ease:'power3.out' }, 0.5);
+      tl.fromTo('#b10cta',  { opacity:0, y:14 }, { opacity:1, y:0, duration:0.5, ease:'power2.out' }, 1.05);
+      tl.fromTo('#b10pill', { opacity:0, y:10, scale:0.92 }, { opacity:1, y:0, scale:1, duration:0.45, ease:'back.out(1.5)', transformOrigin:'center' }, 1.4);
+
+      // Pill subtle pulse — finite
+      tl.fromTo('#b10pillinner', { scale:1 }, { scale:1.06, duration:0.45, yoyo:true, repeat:1, ease:'sine.inOut', transformOrigin:'center', overwrite:'auto' }, 1.7);
+
+      window.__timelines["b10-close"] = tl;
+    })();
+  </script>
+</div>
+</body></html>

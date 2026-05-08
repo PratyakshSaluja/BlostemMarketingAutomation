@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#0A0820;">
+<div data-composition-id="b4-code" data-start="0" data-duration="2.6" data-width="1920" data-height="1080"
+     style="width:1920px;height:1080px;overflow:hidden;position:relative;background:#0A0820;font-family:'Outfit',sans-serif;color:#FFFFFF;">
+
+  <!-- Hex mesh canvas -->
+  <canvas id="b4hex" width="1920" height="1080" style="position:absolute;inset:0;opacity:0.45;"></canvas>
+
+  <!-- Cyan ambient glow behind editor -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1500px;height:800px;background:radial-gradient(ellipse at center,rgba(0,212,255,0.18) 0%,transparent 60%);pointer-events:none;"></div>
+
+  <!-- Eyebrow -->
+  <div id="b4eye" style="position:absolute;top:90px;left:0;right:0;text-align:center;display:flex;justify-content:center;align-items:center;gap:14px;opacity:0;">
+    <div style="width:30px;height:1px;background:rgba(0,212,255,0.5);"></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:rgba(0,212,255,0.85);letter-spacing:0.42em;text-transform:uppercase;">Integration</div>
+    <div style="width:30px;height:1px;background:rgba(0,212,255,0.5);"></div>
+  </div>
+
+  <!-- Mac-style editor window -->
+  <div id="b4editor" style="position:absolute;top:170px;left:50%;transform:translateX(-50%);width:1280px;background:#13102E;border:1px solid rgba(255,255,255,0.10);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,0.7);opacity:0;">
+
+    <!-- Title bar (Mac traffic lights + filename) -->
+    <div style="background:#1A1640;padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);">
+      <span style="width:12px;height:12px;border-radius:50%;background:#FF5F57;"></span>
+      <span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E;"></span>
+      <span style="width:12px;height:12px;border-radius:50%;background:#28C840;"></span>
+      <span style="margin-left:18px;font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(255,255,255,0.55);">app.tsx</span>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(0,212,255,0.7);letter-spacing:0.18em;">~50 LOC · TYPESCRIPT</span>
+    </div>
+
+    <!-- Code body -->
+    <div style="padding:32px 40px;font-family:'JetBrains Mono',monospace;font-size:21px;line-height:1.65;color:#D8DCEF;">
+      <div><span style="color:#7A7B9A;">// 1. install</span></div>
+      <div><span style="color:#FF6B9D;">npm</span> <span style="color:#D8DCEF;">install</span> <span style="color:#A5E3FF;">@blostem/sdk</span></div>
+      <div style="height:14px;"></div>
+      <div><span style="color:#7A7B9A;">// 2. init</span></div>
+      <div><span style="color:#C792EA;">import</span> { <span style="color:#FFCB6B;">BlostemSDK</span>, <span style="color:#FFCB6B;">BlostemWidget</span> } <span style="color:#C792EA;">from</span> <span style="color:#A5E3FF;">'@blostem/sdk'</span>;</div>
+      <div style="height:8px;"></div>
+      <div><span style="color:#C792EA;">const</span> <span style="color:#82AAFF;">blostem</span> = <span style="color:#FFCB6B;">BlostemSDK</span>.<span style="color:#82AAFF;">init</span>({</div>
+      <div>&nbsp;&nbsp;<span style="color:#F78C6C;">apiKey</span>: <span style="color:#A5E3FF;">process.env.BLOSTEM_KEY</span>,</div>
+      <div>&nbsp;&nbsp;<span style="color:#F78C6C;">products</span>: [<span style="color:#A5E3FF;">'fd'</span>, <span style="color:#A5E3FF;">'rd'</span>],</div>
+      <div>&nbsp;&nbsp;<span style="color:#F78C6C;">brand</span>: <span style="color:#A5E3FF;">'YourFintech'</span>,</div>
+      <div>});</div>
+      <div style="height:14px;"></div>
+      <div><span style="color:#7A7B9A;">// 3. embed in your UI</span></div>
+      <div>&lt;<span style="color:#FFCB6B;">BlostemWidget</span> <span style="color:#F78C6C;">user</span>=<span style="color:#A5E3FF;">{user}</span> /&gt;</div>
+    </div>
+
+    <!-- Bottom status bar -->
+    <div style="background:#0F0C28;padding:10px 24px;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.1em;">
+      <span>main · ✓ no errors</span>
+      <span id="b4live" style="color:#10B981;">● COMPILES · DEPLOYABLE</span>
+    </div>
+
+  </div>
+
+  <!-- Floating IN-PRODUCTION badge -->
+  <div id="b4badge" style="position:absolute;bottom:120px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 28px;background:linear-gradient(135deg,rgba(16,185,129,0.18),rgba(5,150,105,0.06));border:1.5px solid rgba(16,185,129,0.55);border-radius:100px;backdrop-filter:blur(12px);box-shadow:0 0 32px rgba(16,185,129,0.25);opacity:0;">
+    <div id="b4dot" style="width:14px;height:14px;background:#10B981;border-radius:50%;box-shadow:0 0 14px rgba(16,185,129,0.9);"></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#FFFFFF;letter-spacing:0.32em;text-transform:uppercase;">~50 lines · IN production</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 2.6 }, 0); // hold timeline active for full clip so onUpdate keeps firing
+
+      // Hex
+      var canvas = document.getElementById('b4hex');
+      var ctx = canvas.getContext('2d');
+      var W=1920, H=1080;
+      function drawHex(time){
+        ctx.clearRect(0,0,W,H);
+        var cell=32, hexW=cell*Math.sqrt(3), hexH=cell*1.5;
+        ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(time*0.018); ctx.translate(-W/2,-H/2);
+        for (var y=-hexH; y<H+hexH; y+=hexH){
+          for (var x=-hexW; x<W+hexW; x+=hexW){
+            var off=(Math.round(y/hexH)%2)*(hexW/2);
+            var cx=x+off, cy=y;
+            var dx=(cx-W/2)/W, dy=(cy-H/2)/H, d=Math.sqrt(dx*dx+dy*dy);
+            var fade=Math.max(0,1-Math.pow(d*1.4,2));
+            ctx.strokeStyle='rgba(0,212,255,'+(0.07*fade)+')';
+            ctx.lineWidth=0.8;
+            ctx.beginPath();
+            for (var i=0;i<6;i++){
+              var ang=(Math.PI/3)*i+Math.PI/6;
+              var px=cx+cell*Math.cos(ang), py=cy+cell*Math.sin(ang);
+              if(i===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      drawHex(0);
+      tl.eventCallback('onUpdate', function(){ drawHex(tl.time()); });
+
+      tl.fromTo('#b4eye',    { opacity:0, y:-8 }, { opacity:1, y:0, duration:0.35 }, 0);
+      tl.fromTo('#b4editor', { opacity:0, y:30, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.55, ease:'power3.out' }, 0.15);
+      tl.fromTo('#b4badge',  { opacity:0, y:14, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.5, ease:'back.out(1.4)' }, 0.85);
+
+      // Pulse on green dot — finite
+      var HOLD = 1.6, CYCLE = 0.55;
+      var rep = Math.max(0, Math.floor(HOLD/CYCLE)*2 + 1);
+      tl.fromTo('#b4dot', { scale:1 }, { scale:1.5, duration:CYCLE*0.5, yoyo:true, repeat:rep, ease:'sine.inOut', transformOrigin:'center' }, 0.95);
+
+      window.__timelines["b4-code"] = tl;
+    })();
+  </script>
+</div>
+</body></html>

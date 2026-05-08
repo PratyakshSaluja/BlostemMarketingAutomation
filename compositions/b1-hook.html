@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#0A0820;">
+<div data-composition-id="b1-hook" data-start="0" data-duration="9.6" data-width="1920" data-height="1080"
+     style="width:1920px;height:1080px;overflow:hidden;position:relative;background:#0A0820;font-family:'Outfit',sans-serif;color:#E8EAF6;">
+
+  <!-- LAYER 1 · Hex mesh background canvas (deterministic) -->
+  <canvas id="b1hex" width="1920" height="1080" style="position:absolute;inset:0;opacity:0.55;"></canvas>
+
+  <!-- LAYER 2 · Ambient radial glows -->
+  <div style="position:absolute;top:-200px;left:-200px;width:900px;height:900px;background:radial-gradient(circle at center,rgba(0,212,255,0.08) 0%,transparent 60%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-200px;right:-200px;width:900px;height:900px;background:radial-gradient(circle at center,rgba(239,68,68,0.06) 0%,transparent 60%);pointer-events:none;"></div>
+
+  <!-- LAYER 3 · India wireframe with pulsing city nodes (top-right) -->
+  <svg id="b1india" style="position:absolute;top:60px;right:60px;width:520px;height:560px;opacity:0;" viewBox="0 0 520 560">
+    <!-- Stylized subcontinent silhouette -->
+    <path d="M 230 40 L 260 38 L 295 50 L 310 75 L 305 100 L 320 125 L 350 135 L 380 130 L 405 145 L 420 175 L 440 200 L 455 235 L 460 270 L 450 310 L 430 350 L 400 390 L 365 425 L 325 460 L 290 490 L 260 510 L 230 500 L 200 475 L 180 440 L 165 400 L 155 360 L 150 320 L 140 280 L 125 245 L 110 215 L 100 185 L 105 155 L 120 125 L 140 100 L 165 80 L 195 60 Z"
+          fill="rgba(0,212,255,0.04)" stroke="rgba(0,212,255,0.45)" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Inner graticule strokes -->
+    <path d="M 150 200 L 440 220 M 130 280 L 460 290 M 140 360 L 420 370 M 240 60 L 280 500 M 320 80 L 340 480" stroke="rgba(0,212,255,0.10)" stroke-width="0.8" fill="none"/>
+    <!-- City pulse nodes -->
+    <g id="b1cities">
+      <g transform="translate(225,180)"><circle r="5" fill="#00D4FF"/><circle class="pulse" r="5" fill="none" stroke="#00D4FF" stroke-width="1.5"/></g>
+      <g transform="translate(310,200)"><circle r="5" fill="#00D4FF"/><circle class="pulse" r="5" fill="none" stroke="#00D4FF" stroke-width="1.5"/></g>
+      <g transform="translate(265,260)"><circle r="5" fill="#00D4FF"/><circle class="pulse" r="5" fill="none" stroke="#00D4FF" stroke-width="1.5"/></g>
+      <g transform="translate(370,300)"><circle r="5" fill="#00D4FF"/><circle class="pulse" r="5" fill="none" stroke="#00D4FF" stroke-width="1.5"/></g>
+      <g transform="translate(220,340)"><circle r="5" fill="#00D4FF"/><circle class="pulse" r="5" fill="none" stroke="#00D4FF" stroke-width="1.5"/></g>
+      <g transform="translate(310,420)"><circle r="5" fill="#00D4FF"/><circle class="pulse" r="5" fill="none" stroke="#00D4FF" stroke-width="1.5"/></g>
+    </g>
+    <!-- Region label -->
+    <text x="260" y="535" text-anchor="middle" fill="rgba(0,212,255,0.6)" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" letter-spacing="3">INDIA · 2025</text>
+  </svg>
+
+  <!-- LAYER 4 · Top eyebrow -->
+  <div id="b1eye" style="position:absolute;top:80px;left:120px;display:flex;align-items:center;gap:14px;opacity:0;">
+    <svg width="22" height="22" viewBox="0 0 100 100"><polygon points="50,5 93,28 93,72 50,95 7,72 7,28" fill="none" stroke="#EF4444" stroke-width="6"/></svg>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#EF4444;letter-spacing:0.42em;text-transform:uppercase;">Operating Cost · In-House Bank</div>
+  </div>
+
+  <!-- LAYER 5 · Headline tag -->
+  <div id="b1head" style="position:absolute;top:180px;left:120px;width:900px;opacity:0;">
+    <div style="font-family:'Instrument Serif',serif;font-size:84px;font-weight:400;color:#F1ECE0;line-height:1.0;letter-spacing:-0.02em;">What it costs <em style="color:#EF4444;font-style:italic;">to build a bank.</em></div>
+  </div>
+
+  <!-- LAYER 6 · Counter tiles (live odometer) -->
+  <div style="position:absolute;top:380px;left:120px;display:flex;gap:24px;">
+
+    <!-- COST tile -->
+    <div id="b1t1" style="width:520px;background:linear-gradient(135deg,rgba(255,255,255,0.10) 0%,rgba(255,255,255,0.03) 50%,rgba(255,255,255,0.06) 100%),rgba(20,18,46,0.55);border:1px solid rgba(0,212,255,0.30);border-radius:22px;padding:36px 40px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.16),0 24px 60px -16px rgba(0,0,0,0.6);position:relative;overflow:hidden;opacity:0;">
+      <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(0,212,255,0.3) 0%,transparent 30%,transparent 70%,rgba(0,212,255,0.15) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:rgba(0,212,255,0.85);letter-spacing:0.34em;text-transform:uppercase;margin-bottom:18px;">Build Cost</div>
+      <div id="b1cost" style="font-family:'JetBrains Mono',monospace;font-size:78px;font-weight:700;color:#FFFFFF;line-height:1.0;letter-spacing:-0.02em;text-shadow:0 0 24px rgba(0,212,255,0.35);">₹0</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;color:rgba(255,255,255,0.55);margin-top:10px;letter-spacing:0.05em;">to set up payment + deposit rails</div>
+    </div>
+
+    <!-- TIME tile -->
+    <div id="b1t2" style="width:520px;background:linear-gradient(135deg,rgba(255,255,255,0.10) 0%,rgba(255,255,255,0.03) 50%,rgba(255,255,255,0.06) 100%),rgba(20,18,46,0.55);border:1px solid rgba(239,68,68,0.30);border-radius:22px;padding:36px 40px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.16),0 24px 60px -16px rgba(0,0,0,0.6);position:relative;overflow:hidden;opacity:0;">
+      <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(239,68,68,0.3) 0%,transparent 30%,transparent 70%,rgba(239,68,68,0.15) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:rgba(239,68,68,0.85);letter-spacing:0.34em;text-transform:uppercase;margin-bottom:18px;">Time to Live</div>
+      <div id="b1time" style="font-family:'JetBrains Mono',monospace;font-size:78px;font-weight:700;color:#FFFFFF;line-height:1.0;letter-spacing:-0.02em;text-shadow:0 0 24px rgba(239,68,68,0.35);">0d</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;color:rgba(255,255,255,0.55);margin-top:10px;letter-spacing:0.05em;">9 months · before first user</div>
+    </div>
+
+  </div>
+
+  <!-- LAYER 7 · Bottom row badges (compliance, engineers, forever) -->
+  <div style="position:absolute;bottom:130px;left:120px;display:flex;gap:18px;align-items:stretch;">
+
+    <!-- 100 checkpoints with checkbox grid -->
+    <div id="b1b1" style="background:rgba(255,255,255,0.04);border:1px solid rgba(239,68,68,0.30);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;opacity:0;">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <g id="b1grid">
+          <!-- 10x10 checkbox grid -->
+        </g>
+      </svg>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:32px;font-weight:700;color:#FFFFFF;line-height:1.0;">100<span style="color:#EF4444;">+</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.22em;text-transform:uppercase;margin-top:5px;">Compliance Checkpoints</div>
+      </div>
+    </div>
+
+    <!-- 3 engineers -->
+    <div id="b1b2" style="background:rgba(255,255,255,0.04);border:1px solid rgba(239,68,68,0.30);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;opacity:0;">
+      <svg width="80" height="50" viewBox="0 0 80 50">
+        <!-- 3 engineer pixel icons -->
+        <g fill="#E8EAF6" style="image-rendering:pixelated;">
+          <g transform="translate(2,8) scale(3.5)"><rect x="3" y="0" width="2" height="2"/><rect x="2" y="2" width="4" height="3"/><rect x="2" y="5" width="1" height="3"/><rect x="5" y="5" width="1" height="3"/></g>
+          <g transform="translate(28,8) scale(3.5)"><rect x="3" y="0" width="2" height="2"/><rect x="2" y="2" width="4" height="3"/><rect x="2" y="5" width="1" height="3"/><rect x="5" y="5" width="1" height="3"/></g>
+          <g transform="translate(54,8) scale(3.5)"><rect x="3" y="0" width="2" height="2"/><rect x="2" y="2" width="4" height="3"/><rect x="2" y="5" width="1" height="3"/><rect x="5" y="5" width="1" height="3"/></g>
+        </g>
+      </svg>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:32px;font-weight:700;color:#FFFFFF;line-height:1.0;">3<span style="color:rgba(255,255,255,0.5);font-size:18px;font-weight:500;"> /yr</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.22em;text-transform:uppercase;margin-top:5px;">Engineers · Compliance</div>
+      </div>
+    </div>
+
+    <!-- FOREVER pulse -->
+    <div id="b1b3" style="background:linear-gradient(135deg,rgba(239,68,68,0.18),rgba(239,68,68,0.04));border:1.5px solid rgba(239,68,68,0.55);border-radius:14px;padding:18px 28px;display:flex;align-items:center;gap:14px;opacity:0;box-shadow:0 0 30px rgba(239,68,68,0.25);">
+      <div id="b1pulse" style="width:14px;height:14px;background:#EF4444;border-radius:50%;box-shadow:0 0 16px rgba(239,68,68,0.9);"></div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-size:32px;font-weight:800;color:#FFFFFF;line-height:1.0;letter-spacing:0.02em;">FOREVER</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:rgba(255,255,255,0.65);letter-spacing:0.22em;text-transform:uppercase;margin-top:5px;">Ongoing maintenance</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LAYER 8 · Bottom-left brand pill -->
+  <div id="b1pill" style="position:absolute;bottom:60px;left:120px;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:0.22em;text-transform:uppercase;backdrop-filter:blur(12px);opacity:0;">
+    <span style="width:12px;height:12px;clip-path:polygon(50% 5%,93% 28%,93% 72%,50% 95%,7% 72%,7% 28%);background:#00D4FF;display:inline-block;"></span>
+    <span><b style="color:#FFFFFF">BLO</b><span style="color:rgba(255,255,255,0.5);font-weight:400">STEM</span></span>
+    <span style="opacity:0.4;">·</span>
+    <span>The Problem</span>
+  </div>
+
+  <!-- LAYER 9 · Bottom-right source citation -->
+  <div id="b1src" style="position:absolute;bottom:60px;right:120px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:rgba(255,255,255,0.35);letter-spacing:0.18em;text-transform:uppercase;opacity:0;">Industry est. · RBI/SRO benchmarks</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // ----- Hex mesh canvas (deterministic, driven by tl.time) -----
+      var canvas = document.getElementById('b1hex');
+      var ctx = canvas.getContext('2d');
+      var W = 1920, H = 1080;
+      function drawHex(time){
+        ctx.clearRect(0,0,W,H);
+        var cell = 32;
+        var hexW = cell * Math.sqrt(3);
+        var hexH = cell * 1.5;
+        ctx.save();
+        ctx.translate(W/2, H/2);
+        ctx.rotate(time * 0.018);
+        ctx.translate(-W/2, -H/2);
+        for (var y = -hexH; y < H + hexH; y += hexH){
+          for (var x = -hexW; x < W + hexW; x += hexW){
+            var off = (Math.round(y/hexH) % 2) * (hexW/2);
+            var cx = x + off, cy = y;
+            var dx = (cx - W/2) / W, dy = (cy - H/2) / H;
+            var d = Math.sqrt(dx*dx + dy*dy);
+            var fade = Math.max(0, 1 - Math.pow(d * 1.4, 2));
+            ctx.strokeStyle = 'rgba(0,212,255,' + (0.07 * fade) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            for (var i = 0; i < 6; i++){
+              var ang = (Math.PI/3) * i + Math.PI/6;
+              var px = cx + cell * Math.cos(ang);
+              var py = cy + cell * Math.sin(ang);
+              if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      drawHex(0);
+      tl.eventCallback('onUpdate', function(){ drawHex(tl.time()); });
+
+      // ----- Build the 10x10 checkbox grid SVG -----
+      var grid = document.getElementById('b1grid');
+      if (grid){
+        var svgns = 'http://www.w3.org/2000/svg';
+        for (var gy = 0; gy < 10; gy++){
+          for (var gx = 0; gx < 10; gx++){
+            var r = document.createElementNS(svgns, 'rect');
+            r.setAttribute('x', gx * 6 + 0);
+            r.setAttribute('y', gy * 6 + 0);
+            r.setAttribute('width', 4);
+            r.setAttribute('height', 4);
+            r.setAttribute('fill', 'rgba(239,68,68,0.7)');
+            r.setAttribute('rx', 0.6);
+            grid.appendChild(r);
+          }
+        }
+      }
+
+      // ----- Number tween for cost counter (₹0 → ₹5,00,00,000) -----
+      var costObj = { v: 0 };
+      tl.to(costObj, { v: 50000000, duration: 2.4, ease: 'power2.out',
+        onUpdate: function(){
+          var n = Math.floor(costObj.v);
+          document.getElementById('b1cost').textContent = '₹' + n.toLocaleString('en-IN');
+        }
+      }, 1.2);
+
+      // ----- Number tween for time counter (0 → 270 days = 9 months) -----
+      var timeObj = { v: 0 };
+      tl.to(timeObj, { v: 270, duration: 2.4, ease: 'power2.out',
+        onUpdate: function(){
+          var n = Math.floor(timeObj.v);
+          document.getElementById('b1time').textContent = n + 'd';
+        }
+      }, 1.2);
+
+      // ----- After cost+time settle, swap cost subtitle to range -----
+      tl.call(function(){
+        document.getElementById('b1cost').textContent = '₹3 – 5 Cr';
+      }, null, 3.7);
+
+      // ----- Replace time tile final text "9 months" -----
+      tl.call(function(){
+        document.getElementById('b1time').textContent = '9 mo';
+      }, null, 3.7);
+
+      // ----- Reveal sequence -----
+      tl.fromTo('#b1eye',   { opacity:0, x:-20 }, { opacity:1, x:0, duration:0.5, ease:'power2.out' }, 0.2);
+      tl.fromTo('#b1head',  { opacity:0, y:18 },  { opacity:1, y:0, duration:0.6, ease:'power2.out' }, 0.4);
+      tl.fromTo('#b1india', { opacity:0, scale:0.92, transformOrigin:'center' }, { opacity:0.85, scale:1, duration:0.9, ease:'power2.out' }, 0.5);
+
+      // City pulse rings (finite repeats)
+      var HOLD = 8.5, CYCLE = 1.4;
+      var rep = Math.max(0, Math.floor(HOLD / CYCLE) - 1);
+      tl.fromTo('#b1cities .pulse', { attr:{ r:5 }, opacity:0.9 }, { attr:{ r:18 }, opacity:0, duration:CYCLE, ease:'sine.out', stagger:0.18, repeat:rep }, 0.9);
+
+      tl.fromTo('#b1t1', { opacity:0, y:30 }, { opacity:1, y:0, duration:0.55, ease:'power3.out' }, 0.9);
+      tl.fromTo('#b1t2', { opacity:0, y:30 }, { opacity:1, y:0, duration:0.55, ease:'power3.out' }, 1.05);
+
+      tl.fromTo('#b1b1', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.45, ease:'power2.out' }, 4.5);
+      tl.fromTo('#b1b2', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.45, ease:'power2.out' }, 4.9);
+      tl.fromTo('#b1b3', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.5,  ease:'power3.out' }, 5.6);
+
+      // FOREVER pulse — finite
+      var FH = 3.4, FC = 0.9;
+      var fr = Math.max(0, Math.floor(FH / FC) - 1);
+      tl.fromTo('#b1pulse', { scale:1 }, { scale:1.5, duration:FC*0.5, yoyo:true, repeat:fr*2+1, ease:'sine.inOut', transformOrigin:'center' }, 5.9);
+
+      tl.fromTo('#b1pill', { opacity:0, x:-12 }, { opacity:1, x:0, duration:0.45, ease:'power2.out' }, 1.2);
+      tl.fromTo('#b1src',  { opacity:0 },        { opacity:1, duration:0.45, ease:'power2.out' }, 1.4);
+
+      window.__timelines["b1-hook"] = tl;
+    })();
+  </script>
+</div>
+</body></html>

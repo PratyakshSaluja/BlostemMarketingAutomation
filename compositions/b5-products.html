@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#0A0820;">
+<div data-composition-id="b5-products" data-start="0" data-duration="3.59" data-width="1920" data-height="1080"
+     style="width:1920px;height:1080px;overflow:hidden;position:relative;background:#0A0820;font-family:'Outfit',sans-serif;color:#FFFFFF;">
+
+  <!-- Hex mesh -->
+  <canvas id="b5hex" width="1920" height="1080" style="position:absolute;inset:0;opacity:0.45;"></canvas>
+
+  <!-- Center radial glow -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1500px;height:800px;background:radial-gradient(ellipse at center,rgba(0,212,255,0.12) 0%,transparent 60%);pointer-events:none;"></div>
+
+  <!-- Eyebrow -->
+  <div id="b5eye" style="position:absolute;top:130px;left:0;right:0;text-align:center;display:flex;justify-content:center;align-items:center;gap:14px;opacity:0;">
+    <div style="width:30px;height:1px;background:rgba(0,212,255,0.5);"></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:rgba(0,212,255,0.85);letter-spacing:0.42em;text-transform:uppercase;">Banking Products</div>
+    <div style="width:30px;height:1px;background:rgba(0,212,255,0.5);"></div>
+  </div>
+
+  <!-- Heading -->
+  <div id="b5h1" style="position:absolute;top:200px;left:0;right:0;text-align:center;font-family:'Instrument Serif',serif;font-size:62px;font-weight:400;color:#F1ECE0;line-height:1.1;letter-spacing:-0.02em;opacity:0;">
+    Ready to ship. <em style="color:#00D4FF;font-style:italic;">Embedded in your brand.</em>
+  </div>
+
+  <!-- Two liquid-glass cards -->
+  <div style="position:absolute;top:380px;left:160px;right:160px;display:flex;gap:32px;justify-content:center;">
+
+    <!-- FD CARD (green accent) -->
+    <div id="b5c1" class="b5card" style="position:relative;flex:1;max-width:760px;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.08) 100%),rgba(20,18,46,0.45);border:1px solid rgba(16,185,129,0.30);border-radius:24px;padding:42px;backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),0 24px 60px -16px rgba(0,0,0,0.6);overflow:hidden;opacity:0;">
+      <div style="position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 100%);pointer-events:none;"></div>
+      <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(16,185,129,0.22) 0%,transparent 30%,transparent 70%,rgba(16,185,129,0.12) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(5,150,105,0.12));border:1px solid rgba(16,185,129,0.45);border-radius:16px;display:flex;align-items:center;justify-content:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10 L21 10"/><path d="M7 14 L9 14"/><path d="M11 14 L13 14"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.38);padding:8px 16px;border-radius:100px;">
+          <div class="b5livedot" style="width:8px;height:8px;background:#10B981;border-radius:50%;box-shadow:0 0 8px rgba(16,185,129,0.7);"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#10B981;letter-spacing:0.20em;">LIVE</div>
+        </div>
+      </div>
+
+      <div style="font-family:'Outfit',sans-serif;font-size:46px;font-weight:700;color:#FFFFFF;line-height:1.0;margin-bottom:12px;letter-spacing:-0.02em;">Fixed Deposits</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:400;color:rgba(255,255,255,0.65);line-height:1.5;margin-bottom:26px;">
+        Earn up to <span id="b5fdrate" style="color:#10B981;font-weight:700;">8.3% p.a.</span> across 10+ banks. KYC, booking, servicing — embedded.
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:8px 14px;border-radius:8px;letter-spacing:0.10em;border:1px solid rgba(255,255,255,0.10);">10+ banks</span>
+        <span style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:8px 14px;border-radius:8px;letter-spacing:0.10em;border:1px solid rgba(255,255,255,0.10);">DICGC insured</span>
+        <span style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:8px 14px;border-radius:8px;letter-spacing:0.10em;border:1px solid rgba(255,255,255,0.10);">Auto-servicing</span>
+      </div>
+    </div>
+
+    <!-- RD CARD (cyan accent) -->
+    <div id="b5c2" class="b5card" style="position:relative;flex:1;max-width:760px;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.08) 100%),rgba(20,18,46,0.45);border:1px solid rgba(0,212,255,0.30);border-radius:24px;padding:42px;backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),0 24px 60px -16px rgba(0,0,0,0.6);overflow:hidden;opacity:0;">
+      <div style="position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 100%);pointer-events:none;"></div>
+      <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(0,212,255,0.22) 0%,transparent 30%,transparent 70%,rgba(0,212,255,0.12) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,rgba(0,212,255,0.22),rgba(37,99,235,0.12));border:1px solid rgba(0,212,255,0.45);border-radius:16px;display:flex;align-items:center;justify-content:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.38);padding:8px 16px;border-radius:100px;">
+          <div class="b5livedot" style="width:8px;height:8px;background:#10B981;border-radius:50%;box-shadow:0 0 8px rgba(16,185,129,0.7);"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#10B981;letter-spacing:0.20em;">LIVE</div>
+        </div>
+      </div>
+
+      <div style="font-family:'Outfit',sans-serif;font-size:46px;font-weight:700;color:#FFFFFF;line-height:1.0;margin-bottom:12px;letter-spacing:-0.02em;">Recurring Deposits</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:400;color:rgba(255,255,255,0.65);line-height:1.5;margin-bottom:26px;">
+        Convert one-time savers into recurring depositors. <span style="color:#00D4FF;font-weight:600;">Auto-debit, flexible tenures.</span>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:8px 14px;border-radius:8px;letter-spacing:0.10em;border:1px solid rgba(255,255,255,0.10);">Flexible tenure</span>
+        <span style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:8px 14px;border-radius:8px;letter-spacing:0.10em;border:1px solid rgba(255,255,255,0.10);">Auto-debit</span>
+        <span style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:8px 14px;border-radius:8px;letter-spacing:0.10em;border:1px solid rgba(255,255,255,0.10);">Embedded UX</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom: White-label tag -->
+  <div id="b5wl" style="position:absolute;bottom:90px;left:0;right:0;text-align:center;display:flex;justify-content:center;align-items:center;gap:18px;opacity:0;">
+    <div style="width:50px;height:1px;background:rgba(0,212,255,0.40);"></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:rgba(255,255,255,0.65);letter-spacing:0.30em;text-transform:uppercase;">White-label · Embedded · Under your brand</div>
+    <div style="width:50px;height:1px;background:rgba(0,212,255,0.40);"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 3.59 }, 0); // hold timeline active for full clip so onUpdate keeps firing
+
+      // Hex
+      var canvas=document.getElementById('b5hex'); var ctx=canvas.getContext('2d');
+      var W=1920,H=1080;
+      function drawHex(time){
+        ctx.clearRect(0,0,W,H);
+        var cell=32, hexW=cell*Math.sqrt(3), hexH=cell*1.5;
+        ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(time*0.018); ctx.translate(-W/2,-H/2);
+        for (var y=-hexH;y<H+hexH;y+=hexH){
+          for (var x=-hexW;x<W+hexW;x+=hexW){
+            var off=(Math.round(y/hexH)%2)*(hexW/2);
+            var cx=x+off, cy=y;
+            var dx=(cx-W/2)/W, dy=(cy-H/2)/H, d=Math.sqrt(dx*dx+dy*dy);
+            var fade=Math.max(0,1-Math.pow(d*1.4,2));
+            ctx.strokeStyle='rgba(0,212,255,'+(0.07*fade)+')'; ctx.lineWidth=0.8;
+            ctx.beginPath();
+            for (var i=0;i<6;i++){
+              var ang=(Math.PI/3)*i+Math.PI/6;
+              var px=cx+cell*Math.cos(ang), py=cy+cell*Math.sin(ang);
+              if(i===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      drawHex(0);
+      tl.eventCallback('onUpdate', function(){ drawHex(tl.time()); });
+
+      tl.fromTo('#b5eye', { opacity:0, y:-8 }, { opacity:1, y:0, duration:0.4 }, 0);
+      tl.fromTo('#b5h1',  { opacity:0, y:14 }, { opacity:1, y:0, duration:0.5, ease:'power2.out' }, 0.15);
+      tl.fromTo('#b5c1',  { opacity:0, y:30, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.55, ease:'power3.out' }, 0.3);
+      tl.fromTo('#b5c2',  { opacity:0, y:30, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.55, ease:'power3.out' }, 0.5);
+
+      // 8.3% rate pulse — finite
+      tl.fromTo('#b5fdrate', { scale:1 }, { scale:1.10, duration:0.45, yoyo:true, repeat:1, ease:'sine.inOut', transformOrigin:'center', overwrite:'auto' }, 1.2);
+
+      // Live dots pulse — finite
+      var HOLD=2.4, CYCLE=0.6;
+      var rep = Math.max(0, Math.floor(HOLD/CYCLE)*2 + 1);
+      tl.fromTo('.b5livedot', { scale:1 }, { scale:1.4, duration:CYCLE*0.5, yoyo:true, repeat:rep, ease:'sine.inOut', transformOrigin:'center' }, 1.0);
+
+      tl.fromTo('#b5wl', { opacity:0, y:10 }, { opacity:1, y:0, duration:0.45, ease:'power2.out' }, 1.7);
+
+      window.__timelines["b5-products"] = tl;
+    })();
+  </script>
+</div>
+</body></html>

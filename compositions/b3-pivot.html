@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#0A0820;">
+<div data-composition-id="b3-pivot" data-start="0" data-duration="5.7" data-width="1920" data-height="1080"
+     style="width:1920px;height:1080px;overflow:hidden;position:relative;background:#0A0820;font-family:'Outfit',sans-serif;color:#FFFFFF;">
+
+  <!-- Hex mesh canvas -->
+  <canvas id="b3hex" width="1920" height="1080" style="position:absolute;inset:0;opacity:0.55;"></canvas>
+
+  <!-- Cyan ambient glow -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1500px;height:900px;background:radial-gradient(ellipse at center,rgba(0,212,255,0.18) 0%,rgba(37,99,235,0.06) 40%,transparent 65%);pointer-events:none;"></div>
+
+  <!-- White flash overlay (briefly at start) -->
+  <div id="b3flash" style="position:absolute;inset:0;background:#FFFFFF;opacity:0;pointer-events:none;"></div>
+
+  <!-- Phase 1: Until now -->
+  <div id="b3p1" style="position:absolute;top:430px;left:0;right:0;text-align:center;font-family:'Instrument Serif',serif;font-size:160px;font-weight:400;font-style:italic;line-height:1.0;letter-spacing:-0.02em;color:#F1ECE0;opacity:0;text-shadow:0 0 40px rgba(255,255,255,0.4),0 0 100px rgba(255,255,255,0.2);">
+    Until <span style="color:#00D4FF;">now.</span>
+  </div>
+
+  <!-- Phase 2: Blostem reveal -->
+  <div id="b3p2" style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;">
+
+    <!-- Eyebrow -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+      <div style="width:30px;height:1px;background:rgba(0,212,255,0.5);"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:rgba(0,212,255,0.85);letter-spacing:0.42em;text-transform:uppercase;">Introducing</div>
+      <div style="width:30px;height:1px;background:rgba(0,212,255,0.5);"></div>
+    </div>
+
+    <!-- Wordmark with pulsing rings around it -->
+    <div style="position:relative;display:inline-block;margin-bottom:28px;">
+      <!-- Pulse rings -->
+      <div id="b3rings" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:280px;height:280px;pointer-events:none;">
+        <div class="b3ring" data-i="0" style="position:absolute;inset:0;border:1.5px solid rgba(0,212,255,0.7);border-radius:50%;opacity:0;transform:scale(0.6);"></div>
+        <div class="b3ring" data-i="1" style="position:absolute;inset:0;border:1.5px solid rgba(0,212,255,0.5);border-radius:50%;opacity:0;transform:scale(0.6);"></div>
+        <div class="b3ring" data-i="2" style="position:absolute;inset:0;border:1.5px solid rgba(0,212,255,0.4);border-radius:50%;opacity:0;transform:scale(0.6);"></div>
+      </div>
+      <div style="position:relative;font-family:'Outfit',sans-serif;font-size:140px;font-weight:800;color:#FFFFFF;line-height:1.0;letter-spacing:-0.04em;text-shadow:0 0 40px rgba(0,212,255,0.45);">
+        B<span style="color:#00D4FF;">l</span>ostem<span style="color:#00D4FF;">.</span>
+      </div>
+    </div>
+
+    <!-- Tagline -->
+    <div style="font-family:'Instrument Serif',serif;font-size:42px;font-weight:400;font-style:italic;color:rgba(255,255,255,0.85);line-height:1.2;letter-spacing:-0.01em;margin-bottom:50px;">
+      Banking infrastructure, <span style="color:#00D4FF;">as a product.</span>
+    </div>
+
+    <!-- 3 frosted-glass stat pills -->
+    <div style="display:flex;gap:24px;">
+      <div class="b3pill" style="position:relative;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.08) 100%),rgba(20,18,46,0.4);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:24px 38px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 16px 48px -12px rgba(0,0,0,0.5);overflow:hidden;opacity:0;">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(255,255,255,0.18) 0%,transparent 30%,transparent 70%,rgba(255,255,255,0.08) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:54px;font-weight:700;color:#FFFFFF;line-height:1.0;letter-spacing:-0.02em;text-align:center;">1</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:rgba(0,212,255,0.85);letter-spacing:0.34em;text-transform:uppercase;margin-top:8px;text-align:center;">SDK</div>
+      </div>
+      <div class="b3pill" style="position:relative;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.08) 100%),rgba(20,18,46,0.4);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:24px 38px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 16px 48px -12px rgba(0,0,0,0.5);overflow:hidden;opacity:0;">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(255,255,255,0.18) 0%,transparent 30%,transparent 70%,rgba(255,255,255,0.08) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:54px;font-weight:700;color:#FFFFFF;line-height:1.0;letter-spacing:-0.02em;text-align:center;">10<span style="color:#00D4FF;">+</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:rgba(0,212,255,0.85);letter-spacing:0.34em;text-transform:uppercase;margin-top:8px;text-align:center;">Banks</div>
+      </div>
+      <div class="b3pill" style="position:relative;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.08) 100%),rgba(20,18,46,0.4);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:24px 38px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 16px 48px -12px rgba(0,0,0,0.5);overflow:hidden;opacity:0;">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,rgba(255,255,255,0.18) 0%,transparent 30%,transparent 70%,rgba(255,255,255,0.08) 100%);border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;"></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:54px;font-weight:700;color:#FFFFFF;line-height:1.0;letter-spacing:-0.02em;text-align:center;">7<span style="color:#00D4FF;font-size:32px;font-weight:500;letter-spacing:0;"> days</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:rgba(0,212,255,0.85);letter-spacing:0.34em;text-transform:uppercase;margin-top:8px;text-align:center;">To Live</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 5.7 }, 0); // hold timeline active for full clip so onUpdate keeps firing
+
+      // Hex mesh
+      var canvas = document.getElementById('b3hex');
+      var ctx = canvas.getContext('2d');
+      var W = 1920, H = 1080;
+      function drawHex(time){
+        ctx.clearRect(0,0,W,H);
+        var cell = 32;
+        var hexW = cell * Math.sqrt(3);
+        var hexH = cell * 1.5;
+        ctx.save();
+        ctx.translate(W/2, H/2);
+        ctx.rotate(time * 0.018);
+        ctx.translate(-W/2, -H/2);
+        for (var y = -hexH; y < H + hexH; y += hexH){
+          for (var x = -hexW; x < W + hexW; x += hexW){
+            var off = (Math.round(y/hexH) % 2) * (hexW/2);
+            var cx = x + off, cy = y;
+            var dx = (cx - W/2) / W, dy = (cy - H/2) / H;
+            var d = Math.sqrt(dx*dx + dy*dy);
+            var fade = Math.max(0, 1 - Math.pow(d * 1.4, 2));
+            ctx.strokeStyle = 'rgba(0,212,255,' + (0.08 * fade) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            for (var i = 0; i < 6; i++){
+              var ang = (Math.PI/3) * i + Math.PI/6;
+              var px = cx + cell * Math.cos(ang);
+              var py = cy + cell * Math.sin(ang);
+              if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      drawHex(0);
+      tl.eventCallback('onUpdate', function(){ drawHex(tl.time()); });
+
+      // Phase 1: Until now (0 - 1.5s)
+      tl.fromTo('#b3p1', { opacity:0, y:30, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.55, ease:'power3.out' }, 0.05);
+      tl.to('#b3p1',     { opacity:0, y:-20, duration:0.4, ease:'power2.in' }, 1.45);
+
+      // White flash before Phase 2 (transition flourish)
+      tl.fromTo('#b3flash', { opacity:0 }, { opacity:0.4, duration:0.12, ease:'power2.in' }, 1.55);
+      tl.to('#b3flash',     { opacity:0,  duration:0.35, ease:'power2.out' }, 1.67);
+
+      // Phase 2: Blostem reveal (1.7s onward)
+      tl.fromTo('#b3p2', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.55, ease:'power3.out' }, 1.7);
+
+      // Pulsing rings (finite repeat — HOLD ≈ 4.0s, CYCLE 1.6s)
+      var HOLD = 3.6, CYCLE = 1.5, STAGGER = 0.4;
+      var rep = Math.max(0, Math.floor((HOLD - CYCLE) / CYCLE));
+      [0,1,2].forEach(function(i){
+        tl.fromTo('.b3ring[data-i="'+i+'"]',
+          { scale:0.6, opacity:0.7 },
+          { scale:1.6, opacity:0, duration:CYCLE, ease:'power2.out', repeat:rep, transformOrigin:'center' },
+          2.1 + i * STAGGER
+        );
+      });
+
+      // Stat pills stagger
+      tl.fromTo('.b3pill', { opacity:0, y:24, scale:0.96 }, { opacity:1, y:0, scale:1, duration:0.5, ease:'power3.out', stagger:0.13 }, 3.5);
+
+      window.__timelines["b3-pivot"] = tl;
+    })();
+  </script>
+</div>
+</body></html>
